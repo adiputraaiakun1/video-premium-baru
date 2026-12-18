@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: bot-video-premium
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        value: "8658916296"
+      - key: DB_CHANNEL_ID
+        value: "0"
+      - key: TOKEN_SECRET
+        sync: false
+      - key: USE_WEBHOOK
+        value: "0"
+      - key: WEBHOOK_URL
+        sync: false
+      - key: REMOTE_API_URL
+        sync: false
+      - key: REMOTE_API_KEY
+        sync: false
+      - key: REDIRECT_BASE_URL
+        sync: false
